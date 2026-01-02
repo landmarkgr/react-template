@@ -1,0 +1,704 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { 
+  Shield,
+  Lock,
+  Unlock,
+  TrendingUp,
+  ChevronDown,
+  Linkedin,
+  Instagram,
+  Facebook,
+  FileText,
+  BadgeCheck,
+  Phone
+} from 'lucide-react';
+
+// --- Components ---
+
+const LandmarkSVG = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 624.634 89.226" className={className}>
+    <g>
+      <g>
+        <rect y="74.224" width="66.219" height="14.243" fill="#2183ff"/>
+        <polygon points="0 23.44 0 42.827 16.661 33.133 0 23.44" fill="#2183ff"/>
+        <polygon points="27.386 67.046 66.218 67.046 66.219 61.967 27.386 39.373 27.386 67.046" fill="#2183ff"/>
+        <polygon points="20.208 39.373 0 51.13 0 67.046 20.208 67.046 20.208 39.373" fill="#2183ff"/>
+        <polygon points="66.219 53.663 66.219 20.672 59.529 16.495 30.933 33.133 66.219 53.663" fill="#2183ff"/>
+        <polygon points="52.645 12.197 33.109 0 27.386 3.574 27.386 26.893 52.645 12.197" fill="#2183ff"/>
+        <polygon points="20.208 8.055 4.589 17.806 20.208 26.894 20.208 8.055" fill="#2183ff"/>
+      </g>
+      <g>
+        {/* L */}
+        <path d="M97.6,87.765V0h18.016V87.765Z" fill="#092a3d"/>
+        {/* a */}
+        <path d="M170.269,30.919h18.014V87.765H170.269V80.583c-3.9,5.356-10.835,8.643-18.017,8.643-15.946,0-27.144-12.051-27.144-29.823,0-17.894,11.2-29.945,27.388-29.945,6.938,0,13.877,3.043,17.773,8.277ZM169.66,59.4a13.12,13.12,0,0,0-13.148-13.269c-7.668,0-13.024,5.965-13.024,13.269a13.011,13.011,0,0,0,13.147,13.146A13.223,13.223,0,0,0,169.66,59.4Z" fill="#092a3d"/>
+        {/* n */}
+        <path d="M257.783,57.212V87.765H239.766V58.307c0-8.764-5.355-12.173-9.86-12.173-4.869,0-10.955,2.557-10.955,12.051v29.58H200.935V30.919h18.016V41.144c1.948-8.034,10.955-11.686,16.312-11.686C250.357,29.458,257.783,39.805,257.783,57.212Z" fill="#092a3d"/>
+        {/* d */}
+        <path d="M311.7,0H329.6V87.765H311.7v-6.33c-4.14,5.478-11.808,7.791-17.651,7.791-14.12,0-27.51-11.564-27.51-29.945s13.39-29.823,27.51-29.823c5.843,0,13.511,2.313,17.651,7.669Zm-.73,59.281a13.087,13.087,0,1,0-13.026,13.268A13.306,13.306,0,0,0,310.972,59.281Z" fill="#092a3d"/>
+        {/* m */}
+        <path d="M433.787,57.212V87.765H415.773V57.7c0-8.765-4.383-11.565-9.009-11.565-5.6,0-9.738,3.9-9.738,13.877V87.765H379.01v-29.7c0-8.765-4.381-11.93-8.886-11.93-4.869,0-9.859,2.435-9.859,11.93v29.7H342.249V30.919h18.016V42c1.1-8.643,9.616-12.538,15.337-12.538,8.4,0,14.608,4.017,18.016,10.834,3.895-7.547,12.659-10.834,18.624-10.834C426.483,29.458,433.787,39.805,433.787,57.212Z" fill="#092a3d"/>
+        {/* a */}
+        <path d="M487.7,30.919h18.015V87.765H487.7V80.583c-3.9,5.356-10.835,8.643-18.017,8.643-15.946,0-27.144-12.051-27.144-29.823,0-17.894,11.2-29.945,27.388-29.945,6.938,0,13.877,3.043,17.773,8.277ZM487.1,59.4a13.119,13.119,0,0,0-13.147-13.269c-7.668,0-13.025,5.965-13.025,13.269a13.012,13.012,0,0,0,13.148,13.146A13.223,13.223,0,0,0,487.1,59.4Z" fill="#092a3d"/>
+        {/* r */}
+        <path d="M561.707,31.162l-4.26,17.164a15.009,15.009,0,0,0-8.155-2.192c-7.061,0-12.9,5.965-12.9,22.763V87.765H518.372V30.919h17.772V42.97c3.287-9.373,10.1-13.512,17.042-13.512A18.4,18.4,0,0,1,561.707,31.162Z" fill="#092a3d"/>
+        {/* k */}
+        <path d="M624.634,87.765H602.723L585.2,64.637V87.765H567.179V0H585.2V46.865l12.173-15.946h22.641l-21.424,25.2Z" fill="#092a3d"/>
+      </g>
+    </g>
+  </svg>
+);
+
+const PortalButton = ({ active, onMouseEnter, onMouseLeave }) => (
+  <button 
+    onMouseEnter={onMouseEnter}
+    onMouseLeave={onMouseLeave}
+    className={`mercury-btn group relative overflow-hidden text-white px-8 rounded-full transition-all duration-500 ease-in-out ${active ? 'bg-[#4185f3] portal-active' : 'bg-[#132a3b]'}`}
+  >
+    <div className="relative z-10 flex items-center gap-4">
+      <div className="relative w-5 h-5 flex items-center justify-center shrink-0">
+         <div className={`transition-all duration-500 ${active ? 'opacity-0 scale-50 rotate-12' : 'opacity-100 scale-100'}`}>
+            <Lock className="w-5 h-5 text-[#4185f3]" />
+         </div>
+         <div className={`absolute transition-all duration-500 ${active ? 'opacity-100 scale-100' : 'opacity-0 scale-50 -rotate-12'}`}>
+            <Unlock className="w-5 h-5 text-white" />
+         </div>
+      </div>
+      
+      <div className="drum-container relative flex items-center justify-center min-w-[200px]">
+        <div className="drum-inner w-full h-8 relative">
+          <span className="drum-front text-item">
+            JOIN THE MOVEMENT
+          </span>
+          <span className="drum-bottom text-item">
+            INVESTOR PORTAL
+          </span>
+        </div>
+      </div>
+    </div>
+  </button>
+);
+
+const App = () => {
+  const [isRevealed, setIsRevealed] = useState(false);
+  const [contentVisible, setContentVisible] = useState(false);
+  const [isAwakened, setIsAwakened] = useState(false); 
+  const [isPortalHovered, setIsPortalHovered] = useState(false);
+  const [isFooterPortalHovered, setIsFooterPortalHovered] = useState(false);
+  const [isCEOHovered, setIsCEOHovered] = useState(false);
+  const [revealProgress, setRevealProgress] = useState(0); 
+  
+  const [scrollPercentage, setScrollPercentage] = useState(0);
+  const [hoveredValueIndex, setHoveredValueIndex] = useState(null);
+  const [isPhotoAreaHovered, setIsPhotoAreaHovered] = useState(false);
+  const [parallaxOffset, setParallaxOffset] = useState({ x: 0, y: 0 });
+  
+  const buttonContainerRef = useRef(null);
+  const cursorRef = useRef(null);
+  const contentRef = useRef(null);
+  const missionSectionRef = useRef(null);
+
+  const fontStack = {
+    primary: "'Montserrat', sans-serif",
+    secondary: "'Inter', sans-serif",
+    gotham: "'Gotham', 'Montserrat', sans-serif"
+  };
+
+  const ceoPhotoColor = "https://i.imgur.com/cAJ4eqt.jpeg";
+
+  const valueImages = [
+    "https://i.imgur.com/o4XzQMc.jpeg", 
+    "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1600", 
+    "https://images.pexels.com/photos/2102416/pexels-photo-2102416.jpeg?auto=compress&cs=tinysrgb&w=1600", 
+    "https://images.pexels.com/photos/378570/pexels-photo-378570.jpeg?auto=compress&cs=tinysrgb&w=1600"    
+  ];
+
+  const defaultInteriorImage = "https://images.pexels.com/photos/276517/pexels-photo-276517.jpeg?auto=compress&cs=tinysrgb&w=1600";
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const winScroll = window.pageYOffset || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = height > 0 ? winScroll / height : 0;
+      setScrollPercentage(scrolled);
+    };
+
+    const handleMouseMove = (e) => {
+      if (!isRevealed && cursorRef.current) {
+        cursorRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      }
+      if (!isRevealed && buttonContainerRef.current) {
+        const rect = buttonContainerRef.current.getBoundingClientRect();
+        if (rect.width === 0) return;
+
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const radius = rect.width / 2;
+        
+        const dist = Math.sqrt(Math.pow(e.clientX - centerX, 2) + Math.pow(e.clientY - centerY, 2));
+        
+        const dx = (e.clientX - centerX) / radius;
+        const dy = (e.clientY - centerY) / radius;
+        setParallaxOffset({ x: dx, y: dy });
+
+        const progress = dist < radius * 0.2 ? 1 : dist > radius * 1.5 ? 0 : 1 - ((dist - radius * 0.2) / (radius * 1.3));
+        setRevealProgress(isNaN(progress) ? 0 : progress);
+        
+        if (!isAwakened && dist < radius * 0.45) { 
+          setIsAwakened(true); 
+        } else if (isAwakened && dist > radius * 0.95) { 
+          setIsAwakened(false); 
+        }
+      }
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('scroll', handleScroll);
+    
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [isRevealed, isAwakened]);
+
+  const handleReveal = () => {
+    setIsRevealed(true); 
+    setTimeout(() => { setContentVisible(true); }, 2000); 
+  };
+
+  const getParallaxStyle = (intensity) => ({
+    transform: `translate3d(${parallaxOffset.x * intensity}px, ${parallaxOffset.y * intensity}px, 0)`,
+    transition: 'transform 0.15s ease-out'
+  });
+
+  return (
+    <div className={`bg-[#eef3f4] text-[#132a3b] selection:bg-[#132a3b] selection:text-white overflow-x-hidden transition-all duration-1000 ${contentVisible ? 'h-auto overflow-y-auto' : 'h-screen overflow-hidden'}`} style={{ fontFamily: fontStack.primary }}>
+      <style>
+        {`
+          @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100;300;400;500;600;700;800;900&family=Inter:wght@300;400&display=swap');
+          
+          html {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+          }
+          html::-webkit-scrollbar {
+            display: none;
+          }
+
+          * { font-family: ${fontStack.primary} !important; box-sizing: border-box; }
+          h1, h2, h3, h4, .font-bold { font-weight: 900; letter-spacing: -0.05em; text-transform: uppercase; }
+          
+          .grid-overlay { 
+            background-image: linear-gradient(#132a3b 1px, transparent 1px), linear-gradient(90deg, #132a3b 1px, transparent 1px); 
+            background-size: 100px 100px; 
+            pointer-events: none; 
+            position: fixed; 
+            inset: 0; 
+            opacity: 0.03; 
+            z-index: 1; 
+          }
+          
+          .kinetic-text { transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1); text-shadow: 0 0 30px #eef3f4, 0 0 15px #eef3f4, 0 0 5px #eef3f4; }
+          
+          .line-drop-splash { 
+            position: absolute; 
+            top: 51.8%; 
+            left: 50%; 
+            width: 14px; 
+            height: 0; 
+            background-color: #132a3b; 
+            transform: translateX(-50%); 
+            z-index: 50; 
+            transition: height 2.0s cubic-bezier(0.7, 0, 0.84, 0); 
+            pointer-events: none; 
+          }
+          .line-drop-splash.active { height: 150vh; }
+          
+          .text-push-container { transition: transform 0.6s cubic-bezier(0.6, 0.04, 0.98, 0.335); transition-delay: 1.4s; position: relative; z-index: 50; }
+          .text-push-active { transform: translateY(150vh); }
+          
+          .splash-curtain { transition: transform 1.5s cubic-bezier(0.64, 0, 0.78, 0); will-change: transform; overflow: hidden; }
+          .splash-curtain.exit { transform: translateY(-100%); }
+          
+          .mercury-btn { min-width: 200px; height: 48px; display: flex; align-items: center; justify-content: center; }
+          
+          .drum-container { perspective: 1000px; overflow: visible; }
+          .drum-inner { 
+            position: relative; 
+            width: 100%; 
+            height: 100%; 
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1); 
+            transform-style: preserve-3d; 
+          }
+          .portal-active .drum-inner { transform: rotateX(90deg); }
+          .drum-front, .drum-bottom { 
+            position: absolute; 
+            width: 100%; 
+            height: 100%; 
+            backface-visibility: hidden; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+          }
+          .drum-front { transform: rotateX(0deg) translateZ(12px); }
+          .drum-bottom { transform: rotateX(-90deg) translateZ(12px); }
+
+          .text-item { white-space: nowrap; font-size: 15px; font-weight: 700; letter-spacing: 0.05em; }
+          
+          .content-wrapper-card { 
+            position: relative; 
+            z-index: 20; 
+            background-color: #ffffff; 
+            margin-bottom: 180px; 
+            border-bottom-left-radius: 100px; 
+            border-bottom-right-radius: 100px; 
+            box-shadow: 0 50px 120px -20px rgba(19, 42, 59, 0.08); 
+            overflow: hidden; 
+          }
+          
+          @keyframes footer-gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+          }
+
+          .reveal-footer { 
+            position: fixed; 
+            bottom: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 180px; 
+            z-index: 10; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            background: #ffffff;
+            background: linear-gradient(-90deg, #ffffff, rgba(65, 133, 243, 0.15), #ffffff);
+            background-size: 200% 200%;
+            animation: footer-gradient-shift 12s ease-in-out infinite;
+          }
+          
+          @keyframes flow-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+          @keyframes flow-scale { 0%, 100% { transform: scale(1); opacity: 0.4; } 50% { transform: scale(1.08); opacity: 0.8; } }
+          .animate-flow-1 { animation: flow-rotate 12s linear infinite, flow-scale 4s ease-in-out infinite; }
+          .animate-flow-2 { animation: flow-rotate 8s linear infinite reverse, flow-scale 3s ease-in-out infinite; }
+          .animate-flow-3 { animation: flow-rotate 16s linear infinite, flow-scale 5s ease-in-out infinite; }
+
+          .antialiased-img {
+            backface-visibility: hidden;
+            transform: translateZ(0);
+            will-change: transform, opacity, filter;
+            -webkit-font-smoothing: subpixel-antialiased;
+          }
+        `}
+      </style>
+
+      {/* --- SCROLLING MESH BACKGROUND --- */}
+      {contentVisible && (
+        <div 
+          className="fixed inset-0 -z-10 transition-all duration-1000"
+          style={{
+            background: `
+              radial-gradient(at ${10 + (scrollPercentage * 80)}% ${10 + (scrollPercentage * 40)}%, rgba(65, 133, 243, 0.12) 0%, transparent 60%),
+              radial-gradient(at ${90 - (scrollPercentage * 70)}% ${20 + (scrollPercentage * 60)}%, rgba(19, 42, 59, 0.08) 0%, transparent 60%),
+              radial-gradient(at ${50 + (scrollPercentage * 20)}% ${80 - (scrollPercentage * 50)}%, rgba(65, 133, 243, 0.06) 0%, transparent 60%),
+              #eef3f4
+            `
+          }}
+        />
+      )}
+
+      <div className="grid-overlay" />
+
+      {/* --- CUSTOM PILL SCROLLBAR --- */}
+      {contentVisible && (
+        <div className="fixed right-6 top-10 bottom-10 w-[4px] z-[500] pointer-events-none">
+          <div 
+            className="w-full absolute" 
+            style={{ 
+              height: '120px', 
+              top: `${(scrollPercentage || 0) * 100}%`,
+              transform: `translateY(-${(scrollPercentage || 0) * 100}%)`,
+              transition: 'top 0.1s ease-out'
+            }}
+          >
+            <div className="w-full h-full bg-[#132a3b] rounded-full shadow-lg" />
+          </div>
+        </div>
+      )}
+      
+      {/* --- SPLASH LAYER --- */}
+      <div className={`fixed inset-0 z-50 bg-[#eef3f4] splash-curtain ${contentVisible ? 'exit' : ''}`}>
+        <nav className="flex justify-between items-center px-10 py-8 absolute top-0 w-full z-[100]">
+          <LandmarkSVG className="h-[48px] w-auto" />
+          <PortalButton active={isPortalHovered} onMouseEnter={() => setIsPortalHovered(true)} onMouseLeave={() => setIsPortalHovered(false)} />
+        </nav>
+
+        <div className="w-full h-full flex flex-col items-center justify-center relative">
+          <div className={`line-drop-splash ${isRevealed ? 'active' : ''}`}></div>
+          
+          <div className={`relative z-50 flex flex-col items-center justify-center`}>
+            <div onMouseLeave={() => { if(!isRevealed) { setIsAwakened(false); } }} className="group relative flex flex-col items-center justify-center w-full cursor-none">
+              
+              <div ref={buttonContainerRef} className="relative w-80 h-80 md:w-[600px] md:h-[600px] flex items-center justify-center transition-transform duration-1000">
+                <div className={`absolute inset-[-10%] border-[1px] border-[#132a3b]/5 rounded-full animate-flow-1`} style={getParallaxStyle(15)} />
+                <div className={`absolute inset-0 border-[6px] border-[#132a3b]/10 rounded-full animate-flow-1 transition-all duration-1000 ${isAwakened ? 'scale-110 border-[#4185f3]/40' : ''}`} style={getParallaxStyle(30)} />
+                <div className="absolute inset-[1px] border-[1px] border-[#132a3b]/20 rounded-full animate-flow-2 transition-all duration-300" style={{ ...getParallaxStyle(45), opacity: Math.max(0, (revealProgress || 0) * 0.6) }} />
+                <div className={`absolute inset-[15%] border-[12px] border-[#4185f3]/5 rounded-full animate-flow-3`} style={getParallaxStyle(60)} />
+                <div className={`absolute inset-[25%] border-[2px] border-[#132a3b]/10 rounded-full animate-flow-2`} style={getParallaxStyle(80)} />
+                <div className={`absolute inset-[10%] border-[4px] border-[#132a3b]/5 rounded-full animate-flow-3 transition-all duration-1000 ${isAwakened ? 'scale-105 border-[#4185f3]/20' : 'opacity-100'}`} style={getParallaxStyle(100)} />
+
+                <div onClick={handleReveal} className={`absolute inset-[44%] rounded-full cursor-pointer z-30 transition-all duration-700 flex items-center justify-center shadow-2xl ${isAwakened ? 'bg-[#4185f3] scale-110' : 'bg-[#132a3b] scale-100'}`}>
+                   <ChevronDown className="text-white w-20 h-20" />
+                </div>
+              </div>
+
+              <div className={`mt-20 text-center w-full flex flex-col items-center justify-center pointer-events-none select-none relative h-[300px] z-50 text-push-container ${isRevealed ? 'text-push-active' : ''}`}>
+                <div className={`absolute flex flex-col items-center justify-center w-full transition-all duration-1000 ease-out ${isAwakened ? 'opacity-0 scale-90' : 'opacity-100 scale-100'}`}>
+                  <h2 className="text-[10vw] md:text-[140px] font-black leading-[0.9] text-[#132a3b] kinetic-text">MAKE YOUR MARK</h2>
+                </div>
+                <div className={`absolute flex flex-col items-center justify-center w-full transition-all duration-1000 ease-out ${isAwakened ? 'opacity-100 scale-100' : 'opacity-0 scale-90'}`}>
+                  <h2 className="text-[10vw] md:text-[140px] font-black leading-[0.9] kinetic-text">
+                    <span className="text-[#4185f3]">AWAKEN</span> <span className="text-[#132a3b]">SOMETHING</span> <span className="text-[#4185f3]">MORE</span>
+                  </h2>
+                </div>
+              </div>
+              <div ref={cursorRef} className={`fixed top-0 left-0 pointer-events-none z-[100] flex items-center justify-center mix-blend-difference ${isRevealed ? 'opacity-0' : 'opacity-100'}`}>
+                 <div className="w-24 h-24 border border-[#4185f3] rounded-full flex items-center justify-center" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      {/* --- MAIN EXPERIENCE CONTENT --- */}
+      <div className={`relative z-10 w-full flex flex-col ${contentVisible ? 'content-active' : ''}`}>
+        <div className="relative z-20 content-wrapper-card mx-auto w-full max-w-[1600px]">
+          <div ref={contentRef}>
+            
+            {/* PAGE 2: MISSION & VALUES */}
+            <section ref={missionSectionRef} className="bg-transparent flex flex-col relative overflow-hidden">
+               <nav className="flex justify-between items-center px-10 py-8 w-full relative shrink-0">
+                  <LandmarkSVG className="h-[48px] w-auto" />
+                  <PortalButton active={isPortalHovered} onMouseEnter={() => setIsPortalHovered(true)} onMouseLeave={() => setIsPortalHovered(false)} />
+               </nav>
+
+               <div className="flex-1 flex flex-col pt-12 px-10 lg:px-24">
+                 
+                 {/* UPDATED: Precision aligned typographic lockup with increased vertical spacing.
+                     "BUILDING THE" is calibrated to 11.6vw to match the visual length of "INVISIBLE" exactly. 
+                     whitespace-nowrap ensures it stays on one line. */}
+                 <div className="mb-32 space-y-12 text-center w-full">
+                    <h2 className="flex flex-col items-center w-full tracking-tighter text-[#132a3b] uppercase leading-none">
+                        {/* 11.6vw lines up the glyph width edges with the line below exactly */}
+                        <span className="text-[11.6vw] font-light block w-full text-center whitespace-nowrap">BUILDING THE</span>
+                        <span className="text-[14.5vw] font-black text-[#4185f3] gotham block w-full text-center whitespace-nowrap">Invisible</span>
+                    </h2>
+                 </div>
+
+                 {/* Centered narrative block restored below the header */}
+                 <div className="mb-24 space-y-10 text-xl md:text-2xl text-[#132a3b]/70 font-light leading-relaxed max-w-5xl mx-auto text-center">
+                    <p>
+                        For decades, we’ve been building the invisible parts of this business. Long before outside capital, polished decks, or investor conversations, we were in the work—buying, renovating, managing, fixing mistakes, and learning lessons the hard way. We built our foundation by getting dirty, staying disciplined, and taking full responsibility for every outcome.
+                    </p>
+                    <p>
+                        <span className="font-bold text-[#132a3b] block mb-2">Landmark doesn’t just renovate properties.</span> 
+                        We create safe, durable housing and stable communities—things that may only be noticed by some, but are felt by many for generations to come.
+                    </p>
+                 </div>
+
+                 {/* EST 2010 Spacing */}
+                 <div className="mb-32 -ml-10 lg:-ml-24 flex justify-start">
+                    <div className="flex items-center gap-8 w-full">
+                        <div className="h-[4px] w-[35vw] bg-[#132a3b]/20" />
+                        <span className="text-3xl font-semibold uppercase tracking-[0.2em] text-[#132a3b]/40 whitespace-nowrap">EST. 2010</span>
+                    </div>
+                 </div>
+
+                 {/* Standard gap 2: Grid Container */}
+                 <div className="grid grid-cols-1 lg:grid-cols-2 items-start gap-32 mb-48">
+                    <div className="space-y-12">
+                      <div 
+                        onMouseEnter={() => setIsPhotoAreaHovered(true)}
+                        onMouseLeave={() => setIsPhotoAreaHovered(false)}
+                        className="w-full max-w-md h-[600px] overflow-hidden rounded-[80px] border border-[#132a3b]/5 shadow-xl relative group cursor-crosshair"
+                      >
+                        <img 
+                          src={defaultInteriorImage} 
+                          alt="Suburban Apartment Interior"
+                          className={`absolute inset-0 w-full h-full object-cover antialiased-img transition-all duration-1000 
+                             ${hoveredValueIndex === null ? 'opacity-100 scale-100' : 'opacity-0 scale-105'} 
+                             ${isPhotoAreaHovered ? 'grayscale-0' : 'grayscale'}`}
+                        />
+
+                        {valueImages.map((src, idx) => (
+                          <img 
+                            key={idx}
+                            src={src} 
+                            alt={`Value Representation ${idx}`} 
+                            className={`absolute inset-0 w-full h-full object-cover antialiased-img transition-all duration-1000 
+                                ${hoveredValueIndex === idx ? 'opacity-100 scale-100' : 'opacity-0 scale-100'}
+                                ${isPhotoAreaHovered && hoveredValueIndex === idx ? 'grayscale-0' : 'grayscale'}
+                            `} 
+                          />
+                        ))}
+                        
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#132a3b]/20 to-transparent pointer-events-none" />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col gap-0 text-right mt-12 lg:mt-0 lg:min-h-[720px]">
+                      <div 
+                        onMouseEnter={() => setHoveredValueIndex(0)}
+                        className="group flex flex-col py-8 cursor-default border-b border-[#132a3b]/5"
+                      >
+                         <div className="flex items-baseline justify-end gap-6">
+                            <h3 className={`text-5xl font-bold uppercase tracking-tighter transition-colors duration-500 ${hoveredValueIndex === 0 ? 'text-[#3f8e7f]' : 'text-[#132a3b] group-hover:text-[#3f8e7f]'}`}>Quality + Price</h3>
+                         </div>
+                         <div className={`overflow-hidden transition-all duration-700 ease-in-out ${hoveredValueIndex === 0 ? 'max-h-64 opacity-100 pt-6' : 'max-h-0 opacity-0'}`}>
+                            <p className="text-lg text-[#132a3b]/60 leading-relaxed max-w-lg self-end ml-auto">
+                               We operate at the intersection of affordability and durability. Cutting costs should never mean cutting corners. We believe long-term value is created when quality, discipline, and pricing are held in balance.
+                            </p>
+                         </div>
+                      </div>
+
+                      <div 
+                        onMouseEnter={() => setHoveredValueIndex(1)}
+                        className="group flex flex-col py-8 cursor-default border-b border-[#132a3b]/5"
+                      >
+                         <div className="flex items-baseline justify-end gap-6">
+                            <h3 className={`text-5xl font-bold uppercase tracking-tighter transition-colors duration-500 ${hoveredValueIndex === 1 ? 'text-[#70caea]' : 'text-[#132a3b] group-hover:text-[#70caea]'}`}>Trust + Integrity</h3>
+                         </div>
+                         <div className={`overflow-hidden transition-all duration-700 ease-in-out ${hoveredValueIndex === 1 ? 'max-h-64 opacity-100 pt-6' : 'max-h-0 opacity-0'}`}>
+                            <p className="text-lg text-[#132a3b]/60 leading-relaxed max-w-lg self-end ml-auto">
+                               Trust is earned in the details—showing up, doing the hard things the right way, and standing behind our work. Integrity isn’t a slogan for us; it’s the result of years of responsibility,<br />problem-solving, and follow-through.
+                            </p>
+                         </div>
+                      </div>
+
+                      <div 
+                        onMouseEnter={() => setHoveredValueIndex(2)}
+                        className="group flex flex-col py-8 cursor-default border-b border-[#132a3b]/5"
+                      >
+                         <div className="flex items-baseline justify-end gap-6">
+                            <h3 className={`text-5xl font-bold uppercase tracking-tighter transition-colors duration-500 ${hoveredValueIndex === 2 ? 'text-[#c88663]' : 'text-[#132a3b] group-hover:text-[#c88663]'}`}>Faith + Action</h3>
+                         </div>
+                         <div className={`overflow-hidden transition-all duration-700 ease-in-out ${hoveredValueIndex === 2 ? 'max-h-64 opacity-100 pt-6' : 'max-h-0 opacity-0'}`}>
+                            <p className="text-lg text-[#132a3b]/60 leading-relaxed max-w-lg self-end ml-auto">
+                               Our Christian faith shapes how we operate, how we treat people, and how we view stewardship. Faith without action is hollow. We believe our work should tangibly improve lives, neighborhoods, and communities.
+                            </p>
+                         </div>
+                      </div>
+
+                      <div 
+                        onMouseEnter={() => setHoveredValueIndex(3)}
+                        className="group flex flex-col py-8 cursor-default"
+                      >
+                         <div className="flex items-baseline justify-end gap-6">
+                            <h3 className={`text-5xl font-bold uppercase tracking-tighter transition-colors duration-500 ${hoveredValueIndex === 3 ? 'text-[#4185f3]' : 'text-[#132a3b] group-hover:text-[#4185f3]'}`}>Family Owned + Local</h3>
+                         </div>
+                         <div className={`overflow-hidden transition-all duration-700 ease-in-out ${hoveredValueIndex === 3 ? 'max-h-64 opacity-100 pt-6' : 'max-h-0 opacity-0'}`}>
+                            <p className="text-lg text-[#132a3b]/60 leading-relaxed max-w-lg self-end ml-auto">
+                               We are family-owned and locally rooted. That keeps our decisions personal, our incentives aligned, and our focus long-term. We are not building for an exit—we are building a legacy.
+                            </p>
+                         </div>
+                      </div>
+                    </div>
+                 </div>
+
+                 {/* "Why We Are Opening" Section */}
+                 <div className="w-full max-w-5xl mx-auto mb-48 relative">
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+                       <div className="md:col-span-11 space-y-8">
+                          <h4 className="text-3xl font-black text-[#132a3b] tracking-tight uppercase text-left">Why We Are Opening These Opportunities Now</h4>
+                          <div className="space-y-6 text-xl md:text-2xl text-[#132a3b]/70 font-light leading-relaxed text-left">
+                             <p>
+                                For many years, Landmark was built without outside capital. That was intentional. We wanted the foundation to be proven before inviting others in.
+                             </p>
+                             <p>
+                                Now, we selectively open opportunities to trusted partners who share our values and worldview. This is not about raising capital for growth at any cost—it’s about alignment. How you view money, risk, responsibility, and impact matters to us.
+                             </p>
+                             <p>
+                                We believe capital is a tool, not the mission. When values align, returns and impact can coexist.
+                             </p>
+                          </div>
+                       </div>
+                       <div className="md:col-span-1 flex md:justify-center">
+                          <div className="h-40 w-[2px] bg-[#4185f3] opacity-60" />
+                       </div>
+                    </div>
+                 </div>
+
+                 {/* Private Loan Offerings Section */}
+                 <div className="w-full max-w-5xl mx-auto mb-48 relative">
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+                       <div className="md:col-span-1 flex md:justify-center">
+                          <div className="h-40 w-[2px] bg-[#4185f3] opacity-60" />
+                       </div>
+                       <div className="md:col-span-11 space-y-8">
+                          <h4 className="text-3xl font-black text-[#132a3b] tracking-tight uppercase text-right">Private Loan Offerings</h4>
+                          <div className="space-y-6 text-xl md:text-2xl text-[#132a3b]/70 font-light leading-relaxed text-right">
+                             <p>
+                                In the short term, we offer private loan opportunities for investors who are ready to deploy capital quickly—typically within six months. These offerings range from smaller, short-term notes to longer-term secured positions tied to specific projects.
+                             </p>
+                             <p>
+                                For those planning to deploy capital over a six to twelve month horizon, or for investors seeking longer-term participation, we also secure capital commitments into Landmark-managed funds focused on value-add multifamily properties.
+                             </p>
+                             <p>
+                                Each structure is designed to be simple, transparent, and aligned with our disciplined approach to real estate.
+                             </p>
+                             <p className="italic text-lg md:text-xl text-[#132a3b]/50">
+                                These opportunities are not marketed publicly. They are reserved for people we know, trust, and believe align with our values, as well as accredited investors seeking a long-term, values-driven alternative to traditional investments.
+                             </p>
+                          </div>
+                       </div>
+                    </div>
+                 </div>
+               </div>
+            </section>
+
+            {/* CEO SECTION */}
+            <section className="bg-transparent mb-48 px-10 lg:px-24 relative">
+               <div className="grid lg:grid-cols-2 gap-20 max-w-7xl mx-auto">
+                  <div className="space-y-12 order-2 lg:order-1 flex flex-col justify-center">
+                     <div className="space-y-4">
+                        <h2 className="text-5xl md:text-8xl leading-[0.85] tracking-tighter text-[#132a3b] uppercase">
+                            <span className="font-black block">Andrew</span>
+                            <span className="font-thin block">Felten</span>
+                        </h2>
+                        <div className="flex flex-col items-start gap-4">
+                            <span className="text-sm font-bold uppercase tracking-[0.5em] text-[#4185f3]">Founder</span>
+                        </div>
+                     </div>
+                     <div className="space-y-8 text-xl text-[#132a3b]/70 leading-relaxed font-light mt-8">
+                        <p>"We’ve been buying, renovating, and managing properties in West Michigan for years, learning every lesson firsthand. Being family-owned, rooted in faith, and guided by blue-collar discipline has shaped how we operate and why we care deeply about doing this the right way. Every dollar invested helps improve housing, strengthen neighborhoods, and build something that lasts."</p>
+                     </div>
+                     
+                     <div className="flex flex-row items-center justify-between pt-10 w-full">
+                        <a 
+                           href="https://www.linkedin.com" 
+                           target="_blank" 
+                           rel="noopener noreferrer" 
+                           className="flex items-center gap-2 px-6 py-4 bg-[#132a3b] text-white rounded-full text-[11px] font-bold hover:bg-[#4185f3] transition-all whitespace-nowrap"
+                        >
+                           <Linkedin className="w-4 h-4" /> CONNECT ON LINKEDIN
+                        </a>
+                        <a 
+                           href="tel:+10000000000" 
+                           className="flex items-center gap-2 px-6 py-4 bg-[#132a3b] text-white rounded-full text-[11px] font-bold hover:bg-[#4185f3] transition-all whitespace-nowrap"
+                        >
+                           <Phone className="w-4 h-4" /> CONNECT DIRECTLY
+                        </a>
+                     </div>
+                  </div>
+                  <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
+                     <div onMouseEnter={() => setIsCEOHovered(true)} onMouseLeave={() => setIsCEOHovered(false)} className="relative aspect-[4/5] w-full max-w-[500px] overflow-hidden border border-[#132a3b]/10 group cursor-crosshair">
+                        <img 
+                           src={ceoPhotoColor} 
+                           className={`absolute inset-0 h-full w-full object-cover antialiased-img transition-all duration-1000 ease-in-out ${isCEOHovered ? 'grayscale-0' : 'grayscale'}`} 
+                           alt="CEO Portrait" 
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#132a3b]/40 to-transparent pointer-events-none" />
+                     </div>
+                  </div>
+               </div>
+            </section>
+
+            {/* ACCREDITED INVESTOR CRITERIA */}
+            <section className="bg-transparent pb-48 relative overflow-hidden">
+               <div className="max-w-7xl mx-auto px-10 lg:px-24">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                    <div className="space-y-8 text-left">
+                       <div className="flex flex-col items-start gap-4">
+                          <div className="h-[2px] w-12 bg-[#4185f3] outreach-line" />
+                          <span className="text-[12px] font-bold uppercase tracking-[0.3em] text-[#4185f3]">Regulatory Overview</span>
+                       </div>
+                       <h2 className="text-5xl md:text-7xl font-light leading-[0.9] tracking-tighter text-[#132a3b]">
+                          ACCREDITED <span className="font-bold block">INVESTOR CRITERIA</span>
+                       </h2>
+                       <p className="text-xl text-[#132a3b]/60 leading-relaxed font-light max-w-md">
+                          We welcome all investments from friends, family, and personal acquaintances, regardless of accreditation. In addition, accredited investors may qualify for larger opportunities.
+                       </p>
+                    </div>
+
+                    <div className="relative">
+                       <div className="absolute inset-0 bg-[#4185f3]/5 rounded-[60px] blur-3xl -z-10" />
+                       <div className="bg-white border border-[#132a3b]/5 p-10 md:p-12 rounded-[60px] shadow-2xl space-y-10">
+                          <div className="space-y-2">
+                             <h4 className="text-[11px] font-black uppercase tracking-widest text-[#132a3b]/40">SEC Standards</h4>
+                             <p className="text-base text-[#132a3b]/80 font-medium">According to the SEC, an accredited investor is someone with:</p>
+                          </div>
+
+                          <div className="space-y-12">
+                             <div className="flex items-start gap-6 group">
+                                <div className="w-14 h-14 shrink-0 rounded-2xl bg-[#132a3b]/5 flex items-center justify-center transition-colors group-hover:bg-[#4185f3]/10">
+                                   <TrendingUp className="w-7 h-7 text-[#132a3b] transition-colors group-hover:text-[#4185f3]" />
+                                </div>
+                                <div>
+                                   <h5 className="text-[11px] font-bold uppercase text-[#132a3b]/50 tracking-wider mb-1">Income</h5>
+                                   <p className="text-3xl font-black text-[#132a3b] tracking-tight">$200,000+</p>
+                                   <p className="text-sm text-[#132a3b]/40 italic">Individual annual income ($300k w/ spouse)</p>
+                                </div>
+                             </div>
+                             
+                             <div className="flex items-start gap-6 group">
+                                <div className="w-14 h-14 shrink-0 rounded-2xl bg-[#132a3b]/5 flex items-center justify-center transition-colors group-hover:bg-[#4185f3]/10">
+                                   <BadgeCheck className="w-7 h-7 text-[#132a3b] transition-colors group-hover:text-[#4185f3]" />
+                                </div>
+                                <div>
+                                   <h5 className="text-[11px] font-bold uppercase text-[#132a3b]/50 tracking-wider mb-1">Net Worth</h5>
+                                   <p className="text-3xl font-black text-[#132a3b] tracking-tight">$1,000,000+</p>
+                                   <p className="text-sm text-[#132a3b]/40 italic">Excluding primary residence</p>
+                                </div>
+                             </div>
+                          </div>
+
+                          <div className="pt-8 border-t border-[#132a3b]/5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-[#132a3b]/30">
+                             <FileText className="w-4 h-4" /> SEC Regulation D Compliant
+                          </div>
+                       </div>
+                    </div>
+                  </div>
+               </div>
+            </section>
+          </div>
+        </div>
+
+        <footer className="reveal-footer">
+           <div className="w-full max-w-[1600px] mx-auto flex flex-col md:flex-row items-center justify-between px-10 lg:px-24">
+              {/* Left Column: Logo matched to Button Height */}
+              <div className="flex-1 flex justify-start">
+                  <LandmarkSVG className="h-[48px] w-auto opacity-90" />
+              </div>
+              
+              {/* Middle Column: Social Icons in individual light blue button pills */}
+              <div className="flex-1 flex justify-center">
+                <div className="flex items-center gap-4">
+                    <a href="#" className="flex items-center justify-center w-10 h-10 bg-[#4185f3]/10 backdrop-blur-sm rounded-full text-[#132a3b]/60 border border-[#4185f3]/10 hover:bg-[#4185f3] hover:text-white transition-all duration-300 hover:scale-110">
+                        <Instagram className="w-5 h-5" />
+                    </a>
+                    <a href="#" className="flex items-center justify-center w-10 h-10 bg-[#4185f3]/10 backdrop-blur-sm rounded-full text-[#132a3b]/60 border border-[#4185f3]/10 hover:bg-[#4185f3] hover:text-white transition-all duration-300 hover:scale-110">
+                        <Facebook className="w-5 h-5" />
+                    </a>
+                    <a href="#" className="flex items-center justify-center w-10 h-10 bg-[#4185f3]/10 backdrop-blur-sm rounded-full text-[#132a3b]/60 border border-[#4185f3]/10 hover:bg-[#4185f3] hover:text-white transition-all duration-300 hover:scale-110">
+                        <Linkedin className="w-5 h-5" />
+                    </a>
+                </div>
+              </div>
+              
+              {/* Right Column: Portal Button */}
+              <div className="flex-1 flex justify-end mt-8 md:mt-0">
+                 <PortalButton 
+                    active={isFooterPortalHovered} 
+                    onMouseEnter={() => setIsFooterPortalHovered(true)} 
+                    onMouseLeave={() => setIsFooterPortalHovered(false)} 
+                 />
+              </div>
+           </div>
+        </footer>
+      </div>
+    </div>
+  );
+};
+
+export default App;
